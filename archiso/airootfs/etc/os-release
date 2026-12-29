@@ -1,10 +1,10 @@
-NAME="CachyOS"
-PRETTY_NAME="CachyOS"
+NAME="DeftOS"
+PRETTY_NAME="DeftOS"
 ID=arch
 BUILD_ID=rolling
 ANSI_COLOR="38;2;23;147;209"
 HOME_URL="https://cachyos.org"
 DOCUMENTATION_URL="https://wiki.cachyos.org/"
 SUPPORT_URL="https://discuss.cachyos.org"
-BUG_REPORT_URL="https://github.com/cachyos"
-LOGO=cachyos
+BUG_REPORT_URL="https://github.com/NyArySadNight/DeftOS-Live-ISO"
+LOGO=deftos

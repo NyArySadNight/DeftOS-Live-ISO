@@ -57,11 +57,11 @@ trap_exit() {
 
 generate_motd() {
     cat << 'EOF' > ${src_dir}/archiso/airootfs/etc/motd
-This ISO is based on ArchLinux ISO modified to provide Installation Environment for [38;2;23;147;209mCachyOS[0m.
+This ISO is based on ArchLinux ISO modified to provide Installation Environment for DeftOS.
 https://cachyos.org
 
-CachyOS Archiso Sources:
-https://github.com/cachyos/cachyos-live-iso
+DeftOS Archiso Sources:
+https://github.com/NyArySadNight/DeftOS-Live-ISO
 
 ArchLinux ISO Source:
 https://gitlab.archlinux.org/archlinux/archiso
@@ -69,11 +69,11 @@ https://gitlab.archlinux.org/archlinux/archiso
 Calamares is used as GUI installer:
 https://github.com/calamares/calamares
 
-Live environment will start now and let you install [38;2;23;147;209mCachyOS[0m to disk.
+Live environment will start now and let you install DeftOS to disk.
 
 Getting help at the forum: https://discuss.cachyos.org
 
-Welcome to your [38;2;23;147;209mCachyOS[0m!
+Welcome to your DeftOS!
 
 [41m [41m [41m [40m [44m [40m [41m [46m [45m [41m [46m [43m [41m [44m [45m [40m [44m [40m [41m [44m [41m [41m [46m [42m [41m [44m [43m [41m [45m [40m [40m [44m [40m [41m [44m [42m [41m [46m [44m [41m [46m [47m [0m
 EOF
@@ -191,7 +191,7 @@ run_build() {
     sudo chown $USER $outFolder
 
     cp ${work_dir}/iso/arch/pkglist.x86_64.txt "$outFolder/$_profile/$(gen_iso_fn).pkgs.txt"
-    mv "$outFolder/$_profile/cachyos-$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)-x86_64.iso" "$outFolder/$_profile/${iso_file}"
+    mv "$outFolder/$_profile/deftos-$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)-x86_64.iso" "$outFolder/$_profile/${iso_file}"
 
     msg "Done [Build ISO] ${iso_file}"
     msg "Finished building [%s]" "${_profile}"
@@ -229,7 +229,7 @@ run_build() {
 
 gen_iso_fn(){
     local vars=() name
-    vars+=("cachyos")
+    vars+=("deftos")
     [[ -n ${profile} ]] && vars+=("${profile}")
 
     vars+=("linux")

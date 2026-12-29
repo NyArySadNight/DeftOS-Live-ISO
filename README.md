@@ -1,8 +1,8 @@
-These are the basic needed files and folders to build CachyOS system.
+These are the basic needed files and folders to build DeftOS system.
 
 ### buildiso
 
-buildiso is used to build CachyOS ISO.
+buildiso is used to build DeftOS ISO.
 
 #### Arguments
 
@@ -30,7 +30,7 @@ sudo pacman -S archiso mkinitcpio-archiso git squashfs-tools grub --needed
 
 ### Clone:
 ```bash
-git clone https://github.com/cachyos/cachyos-live-iso.git cachyos-archiso
+git clone https://github.com/NyArySadNight/DeftOS-Live-ISO.git DeftOS-Live-ISO
 cd cachyos-archiso
 ```
 
