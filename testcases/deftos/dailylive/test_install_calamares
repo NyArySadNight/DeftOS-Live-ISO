@@ -1,13 +1,13 @@
-# Install CachyOS daily live
+# Install DeftOS daily live
 
 function test_description() {
     cat << EOF
-Do a clean install of CachyOS using all the defaults
+Do a clean install of DeftOS using all the defaults
 EOF
 }
 
 function test_setup() {
-    test_user="cachyos"
+    test_user="deftos"
     test_password="ILoveCandy"
 }
 
