@@ -85,19 +85,23 @@ jobs:
           path: out/desktop/*
 
       - name: Ensure ISO artifact (fallback upload)
-        if: always()
+        id: iso_check
+        if: ${{ always() }}
         run: |
-          if [ -d out/desktop ] && ls out/desktop/*.iso 2>/dev/null; then
+          shopt -s nullglob
+          ISOS=(out/desktop/*.iso)
+          if [ ${#ISOS[@]} -gt 0 ]; then
             echo "iso_found=true" >> "$GITHUB_OUTPUT"
+            echo "Found ISOs:"; ls -l "${ISOS[@]}"
           else
             echo "iso_found=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Upload ISO artifact if not self-hosted
-        if: steps.upload.outputs.iso_found == 'true' && runner.environment != 'self-hosted'
+        if: ${{ steps.iso_check.outputs.iso_found == 'true' && runner.environment != 'self-hosted' }}
         uses: actions/upload-artifact@v4
         with:
-          name: deftos-desktop-linux-${{ steps.date.outputs.builddate }}
+          name: deftos-desktop-linux-${{ steps.date.outputs.builddate }}-iso
           path: out/desktop/*.iso
 
   # Self-hosted only: upload the artifact next to the tests instead of before them
